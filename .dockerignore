@@ -1,0 +1,12 @@
+.env
+.venv/
+backend/.chroma/
+backend/.env
+frontend/.env
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.log
+*.pyc
+.DS_Store
+.git/

@@ -1,0 +1,352 @@
+[
+  {
+    "incident_id": "INC-1001",
+    "incident_summary": "Authentication failure impacting payments-api in QA",
+    "root_cause": "Invalid, missing, or rejected client authentication credentials.",
+    "resolution": "Validate Authorization header, API key mapping, client secret rotation, and gateway credential cache.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 401,
+    "keywords": [
+      "401",
+      "401",
+      "payments-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1002",
+    "incident_summary": "Authorization failure impacting orders-api in Prod",
+    "root_cause": "Authenticated principal is missing a required scope, role, or tenant entitlement.",
+    "resolution": "Compare token scopes and tenant policy against the runbook matrix, then request entitlement correction.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 403,
+    "keywords": [
+      "403",
+      "403",
+      "orders-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1003",
+    "incident_summary": "Routing error impacting identity-api in Prod",
+    "root_cause": "Gateway route, version, or path rewrite does not match a deployed backend route.",
+    "resolution": "Verify API version, gateway route table, service discovery entry, and recent deployment changes.",
+    "owning_team": "Platform API",
+    "severity": "SEV4",
+    "related_status": 404,
+    "keywords": [
+      "404",
+      "404",
+      "identity-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1004",
+    "incident_summary": "Rate limiting impacting inventory-api in QA",
+    "root_cause": "Client or tenant exceeded configured rate limit or burst quota.",
+    "resolution": "Inspect quota policy, client retry behavior, and Retry-After guidance before changing limits.",
+    "owning_team": "Platform API",
+    "severity": "SEV3",
+    "related_status": 429,
+    "keywords": [
+      "429",
+      "429",
+      "inventory-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1005",
+    "incident_summary": "Internal server error impacting shipping-api in Prod",
+    "root_cause": "Application code path raised an unhandled exception.",
+    "resolution": "Review stack trace, recent deployments, feature flags, and roll back or patch the failing handler.",
+    "owning_team": "SRE",
+    "severity": "SEV2",
+    "related_status": 500,
+    "keywords": [
+      "500",
+      "500",
+      "shipping-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1006",
+    "incident_summary": "Bad gateway impacting customer-api in UAT",
+    "root_cause": "Gateway could not obtain a valid response from the upstream application service.",
+    "resolution": "Check upstream pod health, listener ports, deployment readiness, and gateway upstream configuration.",
+    "owning_team": "SRE",
+    "severity": "SEV2",
+    "related_status": 502,
+    "keywords": [
+      "502",
+      "502",
+      "customer-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1007",
+    "incident_summary": "Gateway timeout impacting payments-api in UAT",
+    "root_cause": "Gateway timed out waiting for a slow or saturated upstream dependency.",
+    "resolution": "Check latency metrics, dependency saturation, thread pool utilization, and timeout budget alignment.",
+    "owning_team": "SRE",
+    "severity": "SEV2",
+    "related_status": 504,
+    "keywords": [
+      "504",
+      "504",
+      "payments-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1008",
+    "incident_summary": "Database connection failure impacting orders-api in Prod",
+    "root_cause": "Application cannot acquire a healthy database connection.",
+    "resolution": "Validate connection pool saturation, database endpoint, network ACLs, and failover status.",
+    "owning_team": "Database Operations",
+    "severity": "SEV2",
+    "related_status": 500,
+    "keywords": [
+      "database",
+      "500",
+      "orders-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1009",
+    "incident_summary": "SSL certificate error impacting identity-api in UAT",
+    "root_cause": "Certificate expiry, name mismatch, truststore gap, or mTLS credential issue disrupted TLS.",
+    "resolution": "Inspect certificate chain, expiry, SAN, truststore bundle, and mTLS client certificate rotation.",
+    "owning_team": "Network Edge",
+    "severity": "SEV2",
+    "related_status": 502,
+    "keywords": [
+      "ssl",
+      "502",
+      "identity-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1010",
+    "incident_summary": "OAuth token expiration impacting inventory-api in QA",
+    "root_cause": "OAuth token is expired, has wrong audience, or cannot be validated against current signing keys.",
+    "resolution": "Refresh token, validate audience and issuer claims, and refresh gateway JWKS cache after key rotation.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 401,
+    "keywords": [
+      "oauth",
+      "401",
+      "inventory-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1011",
+    "incident_summary": "Authentication failure impacting shipping-api in QA",
+    "root_cause": "Invalid, missing, or rejected client authentication credentials.",
+    "resolution": "Validate Authorization header, API key mapping, client secret rotation, and gateway credential cache.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 401,
+    "keywords": [
+      "401",
+      "401",
+      "shipping-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1012",
+    "incident_summary": "Authorization failure impacting customer-api in QA",
+    "root_cause": "Authenticated principal is missing a required scope, role, or tenant entitlement.",
+    "resolution": "Compare token scopes and tenant policy against the runbook matrix, then request entitlement correction.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 403,
+    "keywords": [
+      "403",
+      "403",
+      "customer-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1013",
+    "incident_summary": "Routing error impacting payments-api in UAT",
+    "root_cause": "Gateway route, version, or path rewrite does not match a deployed backend route.",
+    "resolution": "Verify API version, gateway route table, service discovery entry, and recent deployment changes.",
+    "owning_team": "Platform API",
+    "severity": "SEV4",
+    "related_status": 404,
+    "keywords": [
+      "404",
+      "404",
+      "payments-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1014",
+    "incident_summary": "Rate limiting impacting orders-api in QA",
+    "root_cause": "Client or tenant exceeded configured rate limit or burst quota.",
+    "resolution": "Inspect quota policy, client retry behavior, and Retry-After guidance before changing limits.",
+    "owning_team": "Platform API",
+    "severity": "SEV3",
+    "related_status": 429,
+    "keywords": [
+      "429",
+      "429",
+      "orders-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1015",
+    "incident_summary": "Internal server error impacting identity-api in Prod",
+    "root_cause": "Application code path raised an unhandled exception.",
+    "resolution": "Review stack trace, recent deployments, feature flags, and roll back or patch the failing handler.",
+    "owning_team": "SRE",
+    "severity": "SEV2",
+    "related_status": 500,
+    "keywords": [
+      "500",
+      "500",
+      "identity-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1016",
+    "incident_summary": "Bad gateway impacting inventory-api in QA",
+    "root_cause": "Gateway could not obtain a valid response from the upstream application service.",
+    "resolution": "Check upstream pod health, listener ports, deployment readiness, and gateway upstream configuration.",
+    "owning_team": "SRE",
+    "severity": "SEV2",
+    "related_status": 502,
+    "keywords": [
+      "502",
+      "502",
+      "inventory-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1017",
+    "incident_summary": "Gateway timeout impacting shipping-api in UAT",
+    "root_cause": "Gateway timed out waiting for a slow or saturated upstream dependency.",
+    "resolution": "Check latency metrics, dependency saturation, thread pool utilization, and timeout budget alignment.",
+    "owning_team": "SRE",
+    "severity": "SEV2",
+    "related_status": 504,
+    "keywords": [
+      "504",
+      "504",
+      "shipping-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1018",
+    "incident_summary": "Database connection failure impacting customer-api in UAT",
+    "root_cause": "Application cannot acquire a healthy database connection.",
+    "resolution": "Validate connection pool saturation, database endpoint, network ACLs, and failover status.",
+    "owning_team": "Database Operations",
+    "severity": "SEV2",
+    "related_status": 500,
+    "keywords": [
+      "database",
+      "500",
+      "customer-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1019",
+    "incident_summary": "SSL certificate error impacting payments-api in QA",
+    "root_cause": "Certificate expiry, name mismatch, truststore gap, or mTLS credential issue disrupted TLS.",
+    "resolution": "Inspect certificate chain, expiry, SAN, truststore bundle, and mTLS client certificate rotation.",
+    "owning_team": "Network Edge",
+    "severity": "SEV2",
+    "related_status": 502,
+    "keywords": [
+      "ssl",
+      "502",
+      "payments-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1020",
+    "incident_summary": "OAuth token expiration impacting orders-api in Prod",
+    "root_cause": "OAuth token is expired, has wrong audience, or cannot be validated against current signing keys.",
+    "resolution": "Refresh token, validate audience and issuer claims, and refresh gateway JWKS cache after key rotation.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 401,
+    "keywords": [
+      "oauth",
+      "401",
+      "orders-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1021",
+    "incident_summary": "Authentication failure impacting identity-api in Prod",
+    "root_cause": "Invalid, missing, or rejected client authentication credentials.",
+    "resolution": "Validate Authorization header, API key mapping, client secret rotation, and gateway credential cache.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 401,
+    "keywords": [
+      "401",
+      "401",
+      "identity-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1022",
+    "incident_summary": "Authorization failure impacting inventory-api in Prod",
+    "root_cause": "Authenticated principal is missing a required scope, role, or tenant entitlement.",
+    "resolution": "Compare token scopes and tenant policy against the runbook matrix, then request entitlement correction.",
+    "owning_team": "Identity",
+    "severity": "SEV3",
+    "related_status": 403,
+    "keywords": [
+      "403",
+      "403",
+      "inventory-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1023",
+    "incident_summary": "Routing error impacting shipping-api in UAT",
+    "root_cause": "Gateway route, version, or path rewrite does not match a deployed backend route.",
+    "resolution": "Verify API version, gateway route table, service discovery entry, and recent deployment changes.",
+    "owning_team": "Platform API",
+    "severity": "SEV4",
+    "related_status": 404,
+    "keywords": [
+      "404",
+      "404",
+      "shipping-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1024",
+    "incident_summary": "Rate limiting impacting customer-api in Prod",
+    "root_cause": "Client or tenant exceeded configured rate limit or burst quota.",
+    "resolution": "Inspect quota policy, client retry behavior, and Retry-After guidance before changing limits.",
+    "owning_team": "Platform API",
+    "severity": "SEV3",
+    "related_status": 429,
+    "keywords": [
+      "429",
+      "429",
+      "customer-api"
+    ]
+  },
+  {
+    "incident_id": "INC-1025",
+    "incident_summary": "Internal server error impacting payments-api in UAT",
+    "root_cause": "Application code path raised an unhandled exception.",
+    "resolution": "Review stack trace, recent deployments, feature flags, and roll back or patch the failing handler.",
+    "owning_team": "SRE",
+    "severity": "SEV2",
+    "related_status": 500,
+    "keywords": [
+      "500",
+      "500",
+      "payments-api"
+    ]
+  }
+]
